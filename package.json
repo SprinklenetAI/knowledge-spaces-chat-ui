@@ -1,0 +1,29 @@
+{
+  "name": "@sprinklenet/knowledge-spaces-chat-ui",
+  "version": "0.1.0",
+  "description": "Zero-dependency streaming chat web interface and hardened server proxy for the Sprinklenet Knowledge Spaces public API.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify:clean": "bash scripts/verify-clean.sh"
+  },
+  "keywords": [
+    "knowledge-spaces",
+    "sprinklenet",
+    "sse",
+    "chat-ui",
+    "rag",
+    "enterprise-ai"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SprinklenetAI/knowledge-spaces-chat-ui.git"
+  },
+  "homepage": "https://sprinklenet.com/developers/"
+}

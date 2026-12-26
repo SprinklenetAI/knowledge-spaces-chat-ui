@@ -1,0 +1,14 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and runtime artifacts
+node_modules/
+coverage/
+*.log
+tmp/
+
+# OS metadata
+.DS_Store
+Thumbs.db

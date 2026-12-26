@@ -1,0 +1,26 @@
+Sprinklenet Knowledge Spaces Chat UI
+Copyright 2026 Sprinklenet
+
+This product includes software developed by Sprinklenet (https://sprinklenet.com).
+
+Knowledge Spaces Platform Notice:
+Knowledge Spaces is a separate commercial platform operated by Sprinklenet.
+This repository provides an Apache-2.0 open-source web interface and proxy
+client for the public Knowledge Spaces HTTP API. No rights or licenses to the
+hosted Knowledge Spaces service, proprietary backend software, or commercial
+enterprise connectors are granted by this distribution.
+
+Third-Party Font Attributions (SIL Open Font License 1.1):
+
+1. Public Sans
+   Files: public/fonts/PublicSans-Regular.woff2, PublicSans-Medium.woff2,
+          PublicSans-SemiBold.woff2, PublicSans-Black.woff2
+   License: SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL)
+   Origin: U.S. Web Design System / General Services Administration (Public Sans)
+
+2. IBM Plex Mono
+   Files: public/fonts/IBMPlexMono-Regular.woff2, IBMPlexMono-Medium.woff2,
+          IBMPlexMono-SemiBold.woff2
+   Copyright 2017 IBM Corp. All rights reserved.
+   License: SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL)
+   Origin: IBM Plex (https://github.com/IBM/plex)

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Knowledge Spaces Assistant</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="16" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2" y="8" width="11" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2" y="14" width="16" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="15" y="8" width="3" height="4" rx="0.75" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 id="bot-title" class="brand-title">Knowledge Spaces</h1>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span id="bot-scope" class="brand-scope">Governed Assistant</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="mobile-sources-btn"
+          class="btn btn-ghost mobile-only"
+          aria-controls="sources-rail"
+          aria-expanded="false"
+        >
+          <span>Sources</span>
+          <span id="mobile-sources-count" class="count-num">0</span>
+        </button>
+
+        <button type="button" id="new-session-btn" class="btn btn-ghost" aria-label="Start a new session">
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3.25V12.75M3.25 8H12.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+          <span class="btn-label">New Session</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="btn btn-ghost"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <svg id="theme-icon-moon" class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.9 10.1A5.25 5.25 0 0 1 5.9 3.1a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <svg id="theme-icon-sun" class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden>
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 1.75V3M8 13V14.25M1.75 8H3M13 8H14.25M3.58 3.58L4.46 4.46M11.54 11.54L12.42 12.42M12.42 3.58L11.54 4.46M4.46 11.54L3.58 12.42" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span id="theme-label" class="btn-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <main class="chat-pane" aria-label="Conversation">
+        <div id="message-scroll" class="message-scroll">
+          <div class="thread-measure">
+            <section id="starter-view" class="starter-view" aria-labelledby="starter-heading">
+              <h2 id="starter-heading" class="starter-heading">Query your knowledge base</h2>
+              <p class="starter-subtitle">
+                Responses stream from the configured Knowledge Spaces bot with inline document and web citations.
+              </p>
+
+              <div class="starter-list" role="list" aria-label="Suggested questions">
+                <button
+                  type="button"
+                  class="starter-row"
+                  data-prompt="Summarize the control plane permission boundaries and audit trail requirements."
+                >
+                  <span class="starter-text">Summarize the control plane permission boundaries and audit trail requirements.</span>
+                  <svg class="starter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="starter-row"
+                  data-prompt="Outline the documentation required for an agency Authority to Operate review."
+                >
+                  <span class="starter-text">Outline the documentation required for an agency Authority to Operate review.</span>
+                  <svg class="starter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="starter-row"
+                  data-prompt="Compare retention rules for ended versus deleted conversation sessions."
+                >
+                  <span class="starter-text">Compare retention rules for ended versus deleted conversation sessions.</span>
+                  <svg class="starter-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <div
+              id="message-list"
+              class="message-list"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+              hidden
+            ></div>
+          </div>
+        </div>
+
+        <footer class="composer-dock">
+          <div class="thread-measure">
+            <div id="status-banner" class="status-banner" role="alert" hidden>
+              <span id="status-banner-text" class="status-banner-text"></span>
+              <button type="button" id="status-dismiss-btn" class="btn-inline" aria-label="Dismiss message">Dismiss</button>
+            </div>
+
+            <form id="chat-form" class="composer-form" novalidate>
+              <label for="prompt-input" class="sr-only">Message</label>
+              <textarea
+                id="prompt-input"
+                class="composer-input"
+                rows="1"
+                maxlength="4000"
+                placeholder="Ask a question..."
+                autocomplete="off"
+                spellcheck="true"
+              ></textarea>
+
+              <div class="composer-bar">
+                <div class="composer-meta">
+                  <span id="session-meta" class="meta-mono">Session</span>
+                  <span class="meta-sep" aria-hidden="true">/</span>
+                  <span id="char-count" class="meta-mono">0 / 4000</span>
+                </div>
+
+                <div class="composer-controls">
+                  <button type="button" id="stop-btn" class="btn btn-stop" hidden>
+                    <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="2.5" width="9" height="9" fill="currentColor"/>
+                    </svg>
+                    <span>Stop</span>
+                  </button>
+
+                  <button type="submit" id="send-btn" class="btn btn-primary">
+                    <span>Send</span>
+                    <svg class="btn-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </footer>
+      </main>
+
+      <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+      <aside
+        id="sources-rail"
+        class="sources-rail"
+        aria-label="Response sources"
+      >
+        <div class="rail-header">
+          <div class="rail-title-group">
+            <h2 class="rail-title">Sources</h2>
+            <span id="sources-count" class="count-num">0</span>
+          </div>
+          <button
+            type="button"
+            id="close-sources-btn"
+            class="btn btn-ghost mobile-only"
+            aria-label="Close sources panel"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="rail-body">
+          <p id="sources-empty" class="rail-empty">
+            Citations from the active response appear here.
+          </p>
+          <ol id="sources-list" class="sources-list" hidden></ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
